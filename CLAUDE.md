@@ -19,6 +19,13 @@ and `#posi-spii-maturity-matrix` sections, with `data/posi-spii/*.csv` as their 
 write level descriptions; use it for any further level text. Application code beyond this static
 page is still out of scope.
 
+## Two pages (2026-12-17)
+
+`index.html` is short: the hero and the outcome table, with one paragraph pointing to the assessment tool. The
+consultation story, the POSI+SPII v0.5 proposal and both maturity matrices, and the source archive are on
+`archive.html` ("How it was made"); `index.html` sends old links to those sections (`#how-these-were-formed`,
+`#posi-spii`, …) there with a small script. Keep the AI disclosure on both pages.
+
 ## Issue template
 
 `.github/ISSUE_TEMPLATE/feedback.yml` collects name, organisation, role, and "representing
