@@ -27,7 +27,7 @@ Alignment Self-Assessment Tool (`spii-1b-principles-alignment-tool/data/framewor
 the tool show the same texts: change the texts there. Everything about the process is on `archive.html` ("How it
 was made"): the outcome of the July 2026 consultation, the story, the POSI+SPII v0.5 proposal and both maturity
 matrices, and the source archive. `index.html` sends old links to those sections (`#outcome`, `#posi-spii`, …)
-there. Both pages have the design system's Contents button (`SPII.toc`, `data-spii-toc`). Keep the AI disclosure
+there. The page opens with *Why these principles* (the purpose, the choice for POSI after the consultation, the tool, SPII's help texts) and shows first the principles SPII added, then POSI's sections; the tags *POSI v2.0* and *Added by SPII* keep POSI's own text apart from SPII's additions and help. Both pages have the design system's Contents button (`SPII.toc`, `data-spii-toc`). Keep the AI disclosure
 on both pages.
 
 ## Issue template

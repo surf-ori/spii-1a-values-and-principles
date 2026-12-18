@@ -131,6 +131,16 @@
   #posi details ul{margin:6px 0 0; padding-left:20px;}
   #posi details li{margin:4px 0;}
   @media (max-width:760px){ #posi .lv-grid{grid-template-columns:1fr;} }
+
+  /* POSI as it stands, and what SPII added: the same two colours in the legend, on the cards and on the help */
+  .legend{margin:18px 0 8px;}
+  .tag{display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:20px; margin:0 6px 6px 0; vertical-align:middle;}
+  .tag--posi{background:var(--bg); color:var(--text-muted); border:1px solid var(--text-muted);}
+  .tag--spii{background:var(--accent); color:var(--on-accent); border:1px solid var(--accent);}
+  #posi article.pr .tag{margin:0 0 0 auto; flex:none;}
+  #posi article.pr--spii{border:2px solid var(--accent);}
+  #posi .spii-help{margin-top:12px; padding:12px 14px 6px; border-left:4px solid var(--accent); border-radius:0 6px 6px 0; background:color-mix(in srgb, var(--accent) 7%, var(--surface));}
+  #posi .spii-help > .tag{margin:0 0 6px;}
 </style>
 </head>
 <body>
@@ -144,7 +154,6 @@
   <span class="kicker">Reference model · SPII 1A</span>
   <h1>Values and Principles</h1>
   <p>The principles SPII uses for Open Science infrastructures: the Principles of Open Scholarly Infrastructure (POSI v2.0), with three complementary SPII principles. For each POSI principle: what low adoption, making progress and high adoption look like, ideas to improve, and examples from organisations that adopted it.</p>
-  <p>Assess an infrastructure against them in the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">Principles Alignment Self-Assessment Tool</a> (SPII 1B), which uses the same principles and texts.</p>
   <p class="ai-disclosure">AI-assisted: the "how these were formed" story, the file conversions, and the POSI+SPII v0.5 overlap analysis, proposal and maturity matrix on the <a href="archive.html">archive page</a> were drafted with AI (Claude) from the linked sources, and are pending review by the SPII team and, for POSI+SPII, the POSI community.</p>
   <div class="actions">
     <a class="btn btn-primary" href="https://github.com/surf-ori/spii-1a-values-and-principles/issues/new/choose">Give feedback</a>
@@ -153,9 +162,20 @@
 </div>
 
 <main id="content">
+<section class="section section--narrow" id="why">
+  <h2>Why these principles</h2>
+  <p>Values and principles are the starting point for a coherent and connected Open Science infrastructure for the Netherlands: what every infrastructure in it can be held to, whoever runs it.</p>
+  <p>The SPII working group looked at many sets of values and principles. After a national consultation on July 1, 2026, with some sixty participants, it concluded to take the <b>Principles of Open Scholarly Infrastructure (POSI)</b> as the basis, because Open Science infrastructures use them widely, internationally, and to complement POSI with SPII's own principles where POSI does not cover them. The whole background is in the archive: <a href="archive.html">How it was made</a>.</p>
+  <p>The principles are in the Principles Alignment Self-Assessment Tool, so that an infrastructure can assess itself against them easily.</p>
+  <div class="actions"><a class="btn btn-primary" href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">Open the Principles Alignment Self-Assessment Tool</a></div>
+  <p>To help in filling it in, the SPII working group added to each POSI principle what low adoption, making progress and high adoption look like, ideas to improve, and examples, drawn from earlier POSI assessment reports of adopters.</p>
+  <p class="legend" aria-label="What is POSI and what SPII added"><span class="tag tag--posi">POSI v2.0, the original</span> <span class="tag tag--spii">Added by SPII</span></p>
+  <p>Below: first the principles SPII added, then POSI as it stands, each POSI principle with the help SPII added.</p>
+</section>
+
 <section class="section section--wide" id="principles" aria-label="The principles">
-  <p class="section-note" id="posi-source">Loading the principles…</p>
-  <div id="posi"></div>
+  <div id="posi"><p class="section-note">Loading the principles…</p></div>
+  <p class="section-note" id="posi-source"></p>
   <noscript><p>The principles are in the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/data/frameworks/posi-v2.0.json">framework file</a> of the Principles Alignment Self-Assessment Tool.</p></noscript>
 </section>
 
@@ -183,18 +203,27 @@
   var slug = function (t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   var LV = [["low-adoption", "Low adoption", "low"], ["making-progress", "Making progress", "progress"], ["high-adoption", "High adoption", "high"]];
   fetch(SRC, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (fw) {
-    note.innerHTML = "From the framework file of the " + '<a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">Principles Alignment Self-Assessment Tool</a>' +
-      ". The descriptions of each level, the ideas and the examples are drawn from POSI adopters' reports (POSI principles and guidelines, December 2026)." + (fw.citation ? " POSI: cite as " + md(fw.citation) : "");
+    note.innerHTML = "Source: the framework file of the " + '<a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">Principles Alignment Self-Assessment Tool</a>' +
+      ". SPII's help for each POSI principle is drawn from POSI adopters' reports (POSI principles and guidelines, December 2026)." + (fw.citation ? " POSI: cite as " + md(fw.citation) : "");
+    var levels = function (lv) { return '<div class="lv-grid">' + LV.map(function (l) { return lv[l[0]] ? '<div class="lv lv--' + l[2] + '"><b>' + l[1] + "</b>" + md(lv[l[0]]) + "</div>" : ""; }).join("") + "</div>"; };
+    var spiiSecs = fw.sections.filter(function (s) { return !s.principles.some(function (p) { return p.guidance; }); }), posiSecs = fw.sections.filter(function (s) { return spiiSecs.indexOf(s) < 0; });
     var h = "";
-    fw.sections.forEach(function (s) {
-      var letter = s.section.charAt(0).toUpperCase(), comp = !s.principles.some(function (p) { return p.guidance; });
-      h += '<section class="psec" id="' + esc(slug(s.section)) + '"><h2>' + esc(s.section) + "</h2>" + (comp && /complementary/i.test(s.section) ? '<p class="section-note">Added by SPII to POSI, after the community consultation.</p>' : "");
+    spiiSecs.concat(posiSecs).forEach(function (s) {
+      var spii = spiiSecs.indexOf(s) >= 0, letter = s.section.charAt(0).toUpperCase();
+      h += '<section class="psec" id="' + esc(slug(s.section)) + '"><h2>' + (spii ? esc(s.section) + ", added by SPII" : "POSI · " + esc(s.section)) + "</h2>" +
+        (spii ? '<p class="section-note">From the consultation: SPII principles that POSI does not cover. With what each level looks like.</p>' : "");
       s.principles.forEach(function (p, i) {
         var g = p.guidance;
-        h += '<article class="pr" id="' + esc(p.id) + '"><h3><span class="code">' + esc(letter + (i + 1)) + "</span> " + esc(p.title) + '</h3><p class="pr-text">' + md(p.text) + "</p>";
-        if (g && g.levels) h += '<div class="lv-grid">' + LV.map(function (l) { return g.levels[l[0]] ? '<div class="lv lv--' + l[2] + '"><b>' + l[1] + "</b>" + md(g.levels[l[0]]) + "</div>" : ""; }).join("") + "</div>";
-        if (g && (g.improve || []).length) h += "<details><summary>Ideas to improve adoption of this principle</summary><ul>" + g.improve.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ul></details>";
-        if (g && (g.examples || []).length) h += "<details><summary>Examples from organisations that adopted this principle well</summary><ul>" + g.examples.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ul></details>";
+        h += '<article class="pr' + (spii ? " pr--spii" : "") + '" id="' + esc(p.id) + '"><h3><span class="code">' + esc(letter + (i + 1)) + "</span> " + esc(p.title) +
+          (spii ? '<span class="tag tag--spii">Added by SPII</span>' : '<span class="tag tag--posi">POSI v2.0</span>') + '</h3><p class="pr-text">' + md(p.text) + "</p>";
+        if (spii && p.criteria) h += levels(p.criteria);
+        if (g) {
+          h += '<div class="spii-help"><span class="tag tag--spii">Help added by SPII</span>';
+          if (g.levels) h += levels(g.levels);
+          if ((g.improve || []).length) h += "<details><summary>Ideas to improve adoption of this principle</summary><ul>" + g.improve.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ul></details>";
+          if ((g.examples || []).length) h += "<details><summary>Examples from organisations that adopted this principle well</summary><ul>" + g.examples.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ul></details>";
+          h += "</div>";
+        }
         h += "</article>";
       });
       h += "</section>";
