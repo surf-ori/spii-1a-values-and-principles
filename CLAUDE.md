@@ -19,12 +19,16 @@ and `#posi-spii-maturity-matrix` sections, with `data/posi-spii/*.csv` as their 
 write level descriptions; use it for any further level text. Application code beyond this static
 page is still out of scope.
 
-## Two pages (2026-12-17)
+## Two pages (2026-12-18)
 
-`index.html` is short: the hero and the outcome table, with one paragraph pointing to the assessment tool. The
-consultation story, the POSI+SPII v0.5 proposal and both maturity matrices, and the source archive are on
-`archive.html` ("How it was made"); `index.html` sends old links to those sections (`#how-these-were-formed`,
-`#posi-spii`, …) there with a small script. Keep the AI disclosure on both pages.
+`index.html` shows the principles SPII uses: POSI v2.0 with the three complementary SPII principles, with for each
+POSI principle its level descriptions, ideas and examples. It renders them from the framework file of the Principles
+Alignment Self-Assessment Tool (`spii-1b-principles-alignment-tool/data/frameworks/posi-v2.0.json`), so the page and
+the tool show the same texts: change the texts there. Everything about the process is on `archive.html` ("How it
+was made"): the outcome of the July 2026 consultation, the story, the POSI+SPII v0.5 proposal and both maturity
+matrices, and the source archive. `index.html` sends old links to those sections (`#outcome`, `#posi-spii`, …)
+there. Both pages have the design system's Contents button (`SPII.toc`, `data-spii-toc`). Keep the AI disclosure
+on both pages.
 
 ## Issue template
 
