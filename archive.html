@@ -112,14 +112,146 @@
   .deliv-hex{display:block; margin:0 0 14px;}
 </style>
 </head>
-<body>
+<body data-spii-toc="h2,h3">
 <div class="section section--narrow hero">
   <img class="deliv-hex" src="https://surf-ori.github.io/spii-design-system/assets/hex/1a.svg" alt="" width="54" height="73">
   <span class="kicker">Reference model · SPII 1A · Archive</span>
   <h1>How it was made</h1>
-  <p>The story behind the <a href="./#outcome">values and principles</a>, the maturity matrices that came before them, and every source file.</p>
+  <p>How SPII arrived at its principles, for transparency about the process and all intermediate results: the outcome of the national consultation of July 2026, the story of how it was formed, the maturity matrices and the POSI+SPII proposal that came after it, and every source file.</p>
   <p class="ai-disclosure">AI-assisted: the "how these were formed" story, the file conversions, and the POSI+SPII v0.5 overlap analysis, proposal and maturity matrix below were drafted with AI (Claude) from the linked sources, and are pending review by the SPII team and, for POSI+SPII, the POSI community.</p>
 </div>
+
+<section class="section section--wide data-section" id="outcome">
+  <h2>The outcome of the consultation: three values, five principles</h2>
+  <p class="section-note"><b>For the record.</b> This is the outcome of the national consultation of July 2026. The principles SPII uses now, POSI with the complementary SPII principles, are on <a href="./">the main page</a>.</p>
+  <p class="section-note">Version dated July 8, 2026 — the framework this repository tracks feedback on. Three shared
+    values, grounded in UNESCO's Open Science recommendation and the Dutch NPOS2030 ambition document; five
+    principles, each broken into subprinciples and the actions that put them into practice. See
+    <a href="#how-these-were-formed">how it was formed</a>.</p>
+
+  <h3>Values</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th style="width:220px">Value</th><th>Grounded in</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="group-cell">Quality and integrity</td>
+          <td>"Quality and integrity" (UNESCO); "Reproducibility and scrutiny are essential to safeguard the quality and integrity of scientific work" (NPOS)</td>
+        </tr>
+        <tr>
+          <td class="group-cell">Collective benefit</td>
+          <td>"Collective benefit" (UNESCO); "Scientific knowledge is a public good and access to it is a universal right" (NPOS)</td>
+        </tr>
+        <tr>
+          <td class="group-cell">Equity, fairness, diversity and inclusion</td>
+          <td>"Equity and fairness" (UNESCO); "Diversity and inclusiveness" (UNESCO); "Diversity, equity, and inclusiveness are crucial for the success of Open Science" (NPOS)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-note">Values can be seen as shared commitments. The values of UNESCO and NPOS are taken as a
+    point of departure for developing the principles below — actionable guidelines that can be made operational
+    as actions, enablers, practices, or consequences.</p>
+
+  <h3>Principles, subprinciples, and actions</h3>
+  <div class="table-scroll">
+    <table class="outcome">
+      <colgroup>
+        <col class="col-principle"><col class="col-sub"><col class="col-actions">
+      </colgroup>
+      <thead><tr><th>Principle</th><th>Subprinciples</th><th>Actions, enablers, practices, consequences</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="group-cell">Openness<br><span class="level-desc">Scientific outputs and processes must be as open as possible, but as restricted as necessary<sup>1</sup></span></td>
+          <td>
+            <ul class="num-list">
+              <li>Transparency<sup>2,3</sup>: Governance<sup>4</sup>, Operations<sup>4</sup>, Provenance<sup>5</sup>, Economical, Strategical</li>
+              <li>1.2 Accessibility</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="num-list">
+              <li>11. Open-source software</li><li>12. Open data</li><li>13. Open APIs</li>
+              <li>14. Open repositories</li><li>15. Open metadata</li><li>16. Open licences</li>
+              <li>17. Public infrastructure stack</li><li>18. Knowledge security (by security-by-design)</li>
+              <li>19. IAM (with access options for Citizen Scientists)</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="group-cell">Autonomy<br><span class="level-desc">Academic and digital sovereignty must be safeguarded<sup>1</sup></span></td>
+          <td>
+            <ul class="num-list">
+              <li>2.1 Stakeholder governed/community-led<sup>3,6</sup></li>
+              <li>2.2 Discipline-specific<sup>4</sup></li>
+              <li>2.3 Digital sovereignty</li>
+              <li>2.4 Responsibility<sup>3</sup></li>
+            </ul>
+          </td>
+          <td>
+            <ul class="num-list">
+              <li>20. Value-driven procurement</li><li>21. Balance agency versus costs &amp; risks</li>
+              <li>22. Contractual clauses and exit strategy</li><li>23. Fit-for-Purpose</li>
+              <li>24. Regular review of purpose and community value</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="group-cell">Sustainability</td>
+          <td>
+            <ul class="num-list">
+              <li>3.1 Financial sustainability</li><li>3.2 Human capacity sustainability</li>
+              <li>3.3 Legal and institutional compliance</li><li>3.4 Enduring availability<sup>4,5</sup></li>
+            </ul>
+          </td>
+          <td>
+            <ul class="num-list">
+              <li>30. Make or buy guidelines</li><li>31. Total costs of ownership</li>
+              <li>32. Mission-consistent revenue generation</li><li>33. End-of-life policy</li>
+              <li>34. Sustainable funding or funding for sustainability</li><li>35. Sustained maintenance</li>
+              <li>36. Support for public stack</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="group-cell">Interoperability</td>
+          <td>
+            <ul class="num-list">
+              <li>4.1 Technical interoperability</li><li>4.2 Organisational &amp; social interoperability</li>
+              <li>4.3 Legal interoperability</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="num-list">
+              <li>40. Syntactic:</li><li>&nbsp;&nbsp;40a. Open standards<sup>5</sup></li><li>&nbsp;&nbsp;40b. PIDs</li>
+              <li>&nbsp;&nbsp;40c. Connections to international infrastructures</li>
+              <li>41. Semantic:</li><li>&nbsp;&nbsp;41a. Vocabularies/ontologies</li>
+              <li>42. Terms of use</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="group-cell">Researcher-centric</td>
+          <td>
+            <ul class="num-list"><li>5.1 Seamless user-experience<sup>3</sup></li></ul>
+          </td>
+          <td>
+            <ul class="num-list"><li>51. User-driven design</li><li>52. Recognition and rewards framework</li></ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ol class="ref-list">
+    <li>NPOS. <em>Open Science 2030 in the Netherlands: NPOS2030 Ambition Document and Rolling Agenda.</em> <a href="https://zenodo.org/record/7433767">zenodo.org/record/7433767</a> (2022). doi:10.5281/ZENODO.7433767.</li>
+    <li><em>UNESCO Recommendation on Open Science</em> — UNESCO Digital Library. <a href="https://unesdoc.unesco.org/ark:/48223/pf0000379949">unesdoc.unesco.org/ark:/48223/pf0000379949</a>.</li>
+    <li>Lin, D. et al. The TRUST Principles for digital repositories. <em>Sci. Data</em> 7, 144 (2020).</li>
+    <li>The Principles of Open Scholarly Infrastructure (v2.0, 2025). <a href="https://openscholarlyinfrastructure.org/">openscholarlyinfrastructure.org</a>.</li>
+    <li>Bijsterbosch, M. et al. <em>Seven Guiding Principles for Open Research Information.</em> <a href="https://zenodo.org/records/6074944">zenodo.org/records/6074944</a> (2022). doi:10.5281/zenodo.6074944 — the same document adapted as the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/#7gpri">7GPRI framework</a> in deliverable 1B's assessment tool.</li>
+    <li>Universities of the Netherlands &amp; Association of Universities in the Netherlands. <em>A new open access strategy for the Netherlands.</em> doi:10.5281/zenodo.19548009 (2026).</li>
+  </ol>
+  <p class="csv-link">Source: <a href="https://github.com/surf-ori/spii-1a-values-and-principles/blob/main/data/consultation/04-consultation-outcome-framework/values-and-principles-2026-07-08.md">values-and-principles-2026-07-08.md</a> (converted from the original <a href="https://github.com/surf-ori/spii-1a-values-and-principles/blob/main/data/consultation/04-consultation-outcome-framework/values-and-principles-2026-07-08.docx">.docx</a>).</p>
+</section>
 
 <section class="section section--narrow data-section" id="how-these-were-formed">
   <h2>How these values and principles were formed</h2>
@@ -232,7 +364,7 @@
 <section class="section section--wide data-section" id="posi-spii">
   <h2>POSI+SPII merged v0.5: a proposal to extend POSI</h2>
   <p class="section-note">Draft proposal, September 29, 2026. It compares the SPII principles — the
-    <a href="./#outcome">July 8, 2026 outcome</a> above and the <a href="#original-maturity-matrix">v0.3 maturity
+    <a href="#outcome">July 8, 2026 outcome</a> above and the <a href="#original-maturity-matrix">v0.3 maturity
     matrix</a> below — with the <a href="https://openscholarlyinfrastructure.org/">Principles of Open Scholarly
     Infrastructure</a> (POSI v2.0, 2025), and proposes a merged set: all twenty POSI principles, unchanged, followed
     by only those SPII principles that POSI does not already cover. See <a href="#how-these-were-formed">"From SPII

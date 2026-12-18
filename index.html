@@ -110,20 +110,41 @@
   .near-binary{display:block; margin-top:6px; font-size:11.5px; font-weight:600; color:var(--accent-strong);}
   .draft-note{border:1px dashed var(--accent); border-radius:4px; padding:12px 16px; font-size:13.5px; color:var(--text-muted); max-width:80ch;}
   .deliv-hex{display:block; margin:0 0 14px;}
+
+  #principles{margin-top:56px;}
+  /* The principles (from the framework file of the Principles Alignment Self-Assessment Tool) */
+  #posi .psec{margin-top:48px;}
+  #posi .psec > h2{font-size:24px; margin:0 0 4px;}
+  #posi .psec > .section-note{margin-bottom:12px;}
+  #posi article.pr{border:1px solid var(--border); border-radius:6px; background:var(--surface); padding:18px 20px; margin:14px 0;}
+  #posi article.pr h3{margin:0 0 6px; font-size:18px; display:flex; gap:10px; align-items:baseline;}
+  #posi .code{flex:none; font-size:12px; font-weight:700; padding:2px 8px; border-radius:4px; background:var(--bg); border:1px solid var(--border); color:var(--text-muted);}
+  #posi .pr-text{margin:0 0 12px; max-width:85ch;}
+  #posi .lv-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin:10px 0;}
+  #posi .lv{border:1px solid var(--border); border-top:4px solid var(--lv); border-radius:4px; padding:10px 12px; font-size:14px;}
+  #posi .lv b{display:block; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--lv); margin-bottom:4px;}
+  #posi .lv--low{--lv:#b3261e;} #posi .lv--progress{--lv:#9a6700;} #posi .lv--high{--lv:#1f7a4d;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #posi .lv--low{--lv:#f2867e;} :root:not([data-theme="light"]) #posi .lv--progress{--lv:#e0b45c;} :root:not([data-theme="light"]) #posi .lv--high{--lv:#6fcf9a;} }
+  :root[data-theme="dark"] #posi .lv--low{--lv:#f2867e;} :root[data-theme="dark"] #posi .lv--progress{--lv:#e0b45c;} :root[data-theme="dark"] #posi .lv--high{--lv:#6fcf9a;}
+  #posi details{margin-top:8px; font-size:14px;}
+  #posi details summary{cursor:pointer; font-weight:600; color:var(--accent);}
+  #posi details ul{margin:6px 0 0; padding-left:20px;}
+  #posi details li{margin:4px 0;}
+  @media (max-width:760px){ #posi .lv-grid{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
 <script>
   // what moved to archive.html: old links (#how-these-were-formed, #posi-spii, …) still arrive there
-  (function () { var MOVED = ["how-these-were-formed", "posi-spii-decision", "posi-spii", "posi-spii-maturity-matrix", "original-maturity-matrix", "source-materials"]; var h = location.hash.slice(1); if (MOVED.indexOf(h) >= 0) location.replace("archive.html#" + h); })();
+  (function () { var MOVED = ["how-these-were-formed", "posi-spii-decision", "posi-spii", "posi-spii-maturity-matrix", "original-maturity-matrix", "source-materials", "outcome"]; var h = location.hash.slice(1); if (MOVED.indexOf(h) >= 0) location.replace("archive.html#" + h); })();
 </script>
 
 <div class="section section--narrow hero">
   <img class="deliv-hex" src="https://surf-ori.github.io/spii-design-system/assets/hex/1a.svg" alt="" width="54" height="73">
   <span class="kicker">Reference model · SPII 1A</span>
   <h1>Values and Principles</h1>
-  <p>Shared values and principles that define a connected Open Science infrastructure — drafted at a national consultation on July 1, 2026, and published here as a work in progress.</p>
-  <p>Assess an infrastructure against them in the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">Principles Alignment Self-Assessment Tool</a> (SPII 1B): POSI, the Principles of Open Scholarly Infrastructure, with complementary SPII principles on infrastructure autonomy and on meeting researchers' needs.</p>
+  <p>The principles SPII uses for Open Science infrastructures: the Principles of Open Scholarly Infrastructure (POSI v2.0), with three complementary SPII principles. For each POSI principle: what low adoption, making progress and high adoption look like, ideas to improve, and examples from organisations that adopted it.</p>
+  <p>Assess an infrastructure against them in the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">Principles Alignment Self-Assessment Tool</a> (SPII 1B), which uses the same principles and texts.</p>
   <p class="ai-disclosure">AI-assisted: the "how these were formed" story, the file conversions, and the POSI+SPII v0.5 overlap analysis, proposal and maturity matrix on the <a href="archive.html">archive page</a> were drafted with AI (Claude) from the linked sources, and are pending review by the SPII team and, for POSI+SPII, the POSI community.</p>
   <div class="actions">
     <a class="btn btn-primary" href="https://github.com/surf-ori/spii-1a-values-and-principles/issues/new/choose">Give feedback</a>
@@ -131,151 +152,58 @@
   </div>
 </div>
 
-<section class="section section--wide data-section" id="outcome">
-  <h2>The outcome: three values, five principles</h2>
-  <p class="section-note">Version dated July 8, 2026 — the framework this repository tracks feedback on. Three shared
-    values, grounded in UNESCO's Open Science recommendation and the Dutch NPOS2030 ambition document; five
-    principles, each broken into subprinciples and the actions that put them into practice. See
-    <a href="archive.html#how-these-were-formed">how it was formed</a>.</p>
-
-  <h3>Values</h3>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th style="width:220px">Value</th><th>Grounded in</th></tr></thead>
-      <tbody>
-        <tr>
-          <td class="group-cell">Quality and integrity</td>
-          <td>"Quality and integrity" (UNESCO); "Reproducibility and scrutiny are essential to safeguard the quality and integrity of scientific work" (NPOS)</td>
-        </tr>
-        <tr>
-          <td class="group-cell">Collective benefit</td>
-          <td>"Collective benefit" (UNESCO); "Scientific knowledge is a public good and access to it is a universal right" (NPOS)</td>
-        </tr>
-        <tr>
-          <td class="group-cell">Equity, fairness, diversity and inclusion</td>
-          <td>"Equity and fairness" (UNESCO); "Diversity and inclusiveness" (UNESCO); "Diversity, equity, and inclusiveness are crucial for the success of Open Science" (NPOS)</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="section-note">Values can be seen as shared commitments. The values of UNESCO and NPOS are taken as a
-    point of departure for developing the principles below — actionable guidelines that can be made operational
-    as actions, enablers, practices, or consequences.</p>
-
-  <h3>Principles, subprinciples, and actions</h3>
-  <div class="table-scroll">
-    <table class="outcome">
-      <colgroup>
-        <col class="col-principle"><col class="col-sub"><col class="col-actions">
-      </colgroup>
-      <thead><tr><th>Principle</th><th>Subprinciples</th><th>Actions, enablers, practices, consequences</th></tr></thead>
-      <tbody>
-        <tr>
-          <td class="group-cell">Openness<br><span class="level-desc">Scientific outputs and processes must be as open as possible, but as restricted as necessary<sup>1</sup></span></td>
-          <td>
-            <ul class="num-list">
-              <li>Transparency<sup>2,3</sup>: Governance<sup>4</sup>, Operations<sup>4</sup>, Provenance<sup>5</sup>, Economical, Strategical</li>
-              <li>1.2 Accessibility</li>
-            </ul>
-          </td>
-          <td>
-            <ul class="num-list">
-              <li>11. Open-source software</li><li>12. Open data</li><li>13. Open APIs</li>
-              <li>14. Open repositories</li><li>15. Open metadata</li><li>16. Open licences</li>
-              <li>17. Public infrastructure stack</li><li>18. Knowledge security (by security-by-design)</li>
-              <li>19. IAM (with access options for Citizen Scientists)</li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td class="group-cell">Autonomy<br><span class="level-desc">Academic and digital sovereignty must be safeguarded<sup>1</sup></span></td>
-          <td>
-            <ul class="num-list">
-              <li>2.1 Stakeholder governed/community-led<sup>3,6</sup></li>
-              <li>2.2 Discipline-specific<sup>4</sup></li>
-              <li>2.3 Digital sovereignty</li>
-              <li>2.4 Responsibility<sup>3</sup></li>
-            </ul>
-          </td>
-          <td>
-            <ul class="num-list">
-              <li>20. Value-driven procurement</li><li>21. Balance agency versus costs &amp; risks</li>
-              <li>22. Contractual clauses and exit strategy</li><li>23. Fit-for-Purpose</li>
-              <li>24. Regular review of purpose and community value</li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td class="group-cell">Sustainability</td>
-          <td>
-            <ul class="num-list">
-              <li>3.1 Financial sustainability</li><li>3.2 Human capacity sustainability</li>
-              <li>3.3 Legal and institutional compliance</li><li>3.4 Enduring availability<sup>4,5</sup></li>
-            </ul>
-          </td>
-          <td>
-            <ul class="num-list">
-              <li>30. Make or buy guidelines</li><li>31. Total costs of ownership</li>
-              <li>32. Mission-consistent revenue generation</li><li>33. End-of-life policy</li>
-              <li>34. Sustainable funding or funding for sustainability</li><li>35. Sustained maintenance</li>
-              <li>36. Support for public stack</li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td class="group-cell">Interoperability</td>
-          <td>
-            <ul class="num-list">
-              <li>4.1 Technical interoperability</li><li>4.2 Organisational &amp; social interoperability</li>
-              <li>4.3 Legal interoperability</li>
-            </ul>
-          </td>
-          <td>
-            <ul class="num-list">
-              <li>40. Syntactic:</li><li>&nbsp;&nbsp;40a. Open standards<sup>5</sup></li><li>&nbsp;&nbsp;40b. PIDs</li>
-              <li>&nbsp;&nbsp;40c. Connections to international infrastructures</li>
-              <li>41. Semantic:</li><li>&nbsp;&nbsp;41a. Vocabularies/ontologies</li>
-              <li>42. Terms of use</li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td class="group-cell">Researcher-centric</td>
-          <td>
-            <ul class="num-list"><li>5.1 Seamless user-experience<sup>3</sup></li></ul>
-          </td>
-          <td>
-            <ul class="num-list"><li>51. User-driven design</li><li>52. Recognition and rewards framework</li></ul>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <ol class="ref-list">
-    <li>NPOS. <em>Open Science 2030 in the Netherlands: NPOS2030 Ambition Document and Rolling Agenda.</em> <a href="https://zenodo.org/record/7433767">zenodo.org/record/7433767</a> (2022). doi:10.5281/ZENODO.7433767.</li>
-    <li><em>UNESCO Recommendation on Open Science</em> — UNESCO Digital Library. <a href="https://unesdoc.unesco.org/ark:/48223/pf0000379949">unesdoc.unesco.org/ark:/48223/pf0000379949</a>.</li>
-    <li>Lin, D. et al. The TRUST Principles for digital repositories. <em>Sci. Data</em> 7, 144 (2020).</li>
-    <li>The Principles of Open Scholarly Infrastructure (v2.0, 2025). <a href="https://openscholarlyinfrastructure.org/">openscholarlyinfrastructure.org</a>.</li>
-    <li>Bijsterbosch, M. et al. <em>Seven Guiding Principles for Open Research Information.</em> <a href="https://zenodo.org/records/6074944">zenodo.org/records/6074944</a> (2022). doi:10.5281/zenodo.6074944 — the same document adapted as the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/#7gpri">7GPRI framework</a> in deliverable 1B's assessment tool.</li>
-    <li>Universities of the Netherlands &amp; Association of Universities in the Netherlands. <em>A new open access strategy for the Netherlands.</em> doi:10.5281/zenodo.19548009 (2026).</li>
-  </ol>
-  <p class="csv-link">Source: <a href="https://github.com/surf-ori/spii-1a-values-and-principles/blob/main/data/consultation/04-consultation-outcome-framework/values-and-principles-2026-07-08.md">values-and-principles-2026-07-08.md</a> (converted from the original <a href="https://github.com/surf-ori/spii-1a-values-and-principles/blob/main/data/consultation/04-consultation-outcome-framework/values-and-principles-2026-07-08.docx">.docx</a>).</p>
+<main id="content">
+<section class="section section--wide" id="principles" aria-label="The principles">
+  <p class="section-note" id="posi-source">Loading the principles…</p>
+  <div id="posi"></div>
+  <noscript><p>The principles are in the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/data/frameworks/posi-v2.0.json">framework file</a> of the Principles Alignment Self-Assessment Tool.</p></noscript>
 </section>
 
-
-<section class="section section--narrow" id="more">
+<section class="section section--narrow" id="how-it-was-made">
   <h2>How it was made</h2>
-  <p>The story of the consultation, the earlier maturity matrices and every source file are on a page of their own: <a href="archive.html">How it was made: story, matrices and sources</a>.</p>
-  <ul class="plain-list">
-    <li><a href="archive.html#how-these-were-formed">How these values and principles were formed</a></li>
-    <li><a href="archive.html#posi-spii">POSI+SPII merged v0.5: a proposal to extend POSI</a> (no longer offered in the tool)</li>
-    <li><a href="archive.html#original-maturity-matrix">Original maturity matrix</a></li>
-    <li><a href="archive.html#source-materials">The source archive</a></li>
-  </ul>
+  <p>The way to these principles, for transparency about the process and all intermediate results, is on a page of its own: <a href="archive.html">How it was made</a>. It holds the outcome of the national consultation of July 2026 (three values, five principles), the story of how it was formed, the maturity matrices and the POSI+SPII proposal, and every source file.</p>
 </section>
+</main>
+
+
+
 
 <div class="section section--narrow">
   <footer class="spii-footer" data-spii-footer><p>Part of the <a href="https://surf-ori.github.io/spii-overview/">SPII overview</a>.</p></footer>
 </div>
+
+<script>
+/* The principles: from the framework file of the Principles Alignment Self-Assessment Tool (1B), so that this page
+   and the tool show the same principles and texts. Links in the texts are written [text](https://…). */
+(function () {
+  var SRC = "https://surf-ori.github.io/spii-1b-principles-alignment-tool/data/frameworks/posi-v2.0.json";
+  var box = document.getElementById("posi"), note = document.getElementById("posi-source");
+  var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var md = function (t) { return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"]+)\)/g, '<a href="$2">$1</a>').replace(/(^|[\s(])(https?:\/\/[^\s<"]+[^\s<".,;:)])/g, '$1<a href="$2">$2</a>'); };
+  var slug = function (t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+  var LV = [["low-adoption", "Low adoption", "low"], ["making-progress", "Making progress", "progress"], ["high-adoption", "High adoption", "high"]];
+  fetch(SRC, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (fw) {
+    note.innerHTML = "From the framework file of the " + '<a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">Principles Alignment Self-Assessment Tool</a>' +
+      ". The descriptions of each level, the ideas and the examples are drawn from POSI adopters' reports (POSI principles and guidelines, December 2026)." + (fw.citation ? " POSI: cite as " + md(fw.citation) : "");
+    var h = "";
+    fw.sections.forEach(function (s) {
+      var letter = s.section.charAt(0).toUpperCase(), comp = !s.principles.some(function (p) { return p.guidance; });
+      h += '<section class="psec" id="' + esc(slug(s.section)) + '"><h2>' + esc(s.section) + "</h2>" + (comp && /complementary/i.test(s.section) ? '<p class="section-note">Added by SPII to POSI, after the community consultation.</p>' : "");
+      s.principles.forEach(function (p, i) {
+        var g = p.guidance;
+        h += '<article class="pr" id="' + esc(p.id) + '"><h3><span class="code">' + esc(letter + (i + 1)) + "</span> " + esc(p.title) + '</h3><p class="pr-text">' + md(p.text) + "</p>";
+        if (g && g.levels) h += '<div class="lv-grid">' + LV.map(function (l) { return g.levels[l[0]] ? '<div class="lv lv--' + l[2] + '"><b>' + l[1] + "</b>" + md(g.levels[l[0]]) + "</div>" : ""; }).join("") + "</div>";
+        if (g && (g.improve || []).length) h += "<details><summary>Ideas to improve adoption of this principle</summary><ul>" + g.improve.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ul></details>";
+        if (g && (g.examples || []).length) h += "<details><summary>Examples from organisations that adopted this principle well</summary><ul>" + g.examples.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ul></details>";
+        h += "</article>";
+      });
+      h += "</section>";
+    });
+    box.innerHTML = h;
+    if (window.SPII && SPII.toc) SPII.toc({ root: "#content", levels: "h2,h3" });
+    if (location.hash) { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  }).catch(function () { note.innerHTML = 'The principles could not be loaded. They are in the <a href="' + SRC + '">framework file</a> of the Principles Alignment Self-Assessment Tool.'; });
+})();
+</script>
 </body>
 </html>
